@@ -5,11 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfolio</title>
     <link rel="stylesheet" href="styles.css" />
-    <script
-      integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    ></script>
   </head>
 
   <body>
@@ -20,51 +15,49 @@
             <div class="logo">
               <a href="#"><img src="images/logo.svg" alt="logo" /></a>
             </div>
-            <div class="toggle-bar">
+            <button class="toggle-bar" aria-label="Toggle menu" aria-expanded="false">
               <span></span>
               <span></span>
               <span></span>
-            </div>
+            </button>
             <div class="navigation-bar">
               <ul>
-                <li><a href="#">About</a></li>
-                <li><a href="#">services</a></li>
-                <li><a href="#">my work</a></li>
-                <li><a href="#">blog</a></li>
-                <li class="hire-btn"><a href="#">Hire me</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#work">My work</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li class="hire-btn"><a href="#contact">Hire me</a></li>
               </ul>
             </div>
           </nav>
         </div>
       </header>
 
-      <div class="main-content">
+      <main class="main-content" id="about">
         <div class="container">
           <div class="main-content-wrapper">
-            <div class="col-left">
+            <div class="col-left reveal-up">
               <span>Hi I am Lakshay Oza</span>
               <h1>Freelancer | Fullstack Developer</h1>
               <p>
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-                Laboriosam nesciunt quasi vitae, quisquam ullam suscipit quos
-                placeat iusto nihil, nam rerum? Vel nesciunt iste cum vero
-                aspernatur maxime quo itaque? Laboriosam nesciunt quasi vitae,
-                quisquam ullam suscipit quos
+                I craft modern and engaging digital experiences that are fast,
+                accessible, and conversion-focused. From polished interfaces to
+                scalable features, I help brands launch products users love.
               </p>
-              <a href="#" class="btn-main">
+              <a href="#work" class="btn-main">
                 See my work
                 <span> <img src="images/arrow-right.svg" alt="arrow" /></span>
               </a>
             </div>
-            <div class="col-right">
+            <div class="col-right reveal-up">
               <img src="images/john.svg" alt="Display image" />
             </div>
           </div>
-          <div class="experience-section">
+          <div class="experience-section reveal-up" id="work">
             <div class="experience-inner">
               <div class="col">
                 <h3>5 years</h3>
-                <p>experience</p>
+                <p>Experience</p>
               </div>
               <div class="col">
                 <h3>50+</h3>
@@ -76,18 +69,33 @@
               </div>
               <div class="col">
                 <h3>30+</h3>
-                <p>Award won</p>
+                <p>Awards won</p>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   </body>
   <script>
-    $(".toggle-bar").on("click", function (event) {
-      $("this").toggleClass("open");
-      $(".navigation-bar").slideToggle("200");
+    const toggleButton = document.querySelector(".toggle-bar");
+    const navMenu = document.querySelector(".navigation-bar");
+
+    toggleButton.addEventListener("click", () => {
+      toggleButton.classList.toggle("open");
+      navMenu.classList.toggle("open");
+      const expanded = toggleButton.classList.contains("open");
+      toggleButton.setAttribute("aria-expanded", expanded);
+    });
+
+    document.querySelectorAll(".navigation-bar a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth <= 1200) {
+          toggleButton.classList.remove("open");
+          navMenu.classList.remove("open");
+          toggleButton.setAttribute("aria-expanded", "false");
+        }
+      });
     });
   </script>
 </html>
